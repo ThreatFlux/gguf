@@ -27,7 +27,7 @@ serde = { version = "1.0.229", features = ["derive"], default-features = false, 
 thiserror = { version = "2.0.21", default-features = false, optional = true }
 
 # Core no_std support
-hashbrown = { version = "0.17.1", default-features = false, features = ["default-hasher"], optional = true }
+hashbrown = { version = "0.17.2", default-features = false, features = ["default-hasher"], optional = true }
 libm = { version = "0.2.16", optional = true }
 
 # Optional dependencies for additional functionality
