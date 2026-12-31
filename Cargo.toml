@@ -24,7 +24,7 @@ categories = ["parsing", "data-structures", "science"]
 [dependencies]
 # Core dependencies
 serde = { version = "1.0.230", features = ["derive"], default-features = false, optional = true }
-thiserror = { version = "2.0.24", default-features = false, optional = true }
+thiserror = { version = "2.0.27", default-features = false, optional = true }
 
 # Core no_std support
 hashbrown = { version = "0.17.2", default-features = false, features = ["default-hasher"], optional = true }
