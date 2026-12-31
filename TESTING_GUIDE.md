@@ -68,7 +68,13 @@ cargo check --locked -p gguf-cli --all-features
 
 The `alloc_only` integration target exercises public metadata, shape, layout,
 and tensor-type geometry APIs with the library compiled without `std`. CI runs
-it on both Rust 1.99.0 and the declared MSRV.
+it on both the pinned development toolchain and the declared MSRV.
+
+The development dependencies (Proptest) need a newer compiler than the
+library's MSRV, so the workspace tests cannot run on that compiler.
+`make msrv-check` instead checks the workspace's normal targets with Rust 1.87
+and runs the `alloc_only` tests through `tests/msrv-consumer`, a separate
+package with its own lockfile that depends only on the library.
 
 The `async` and `mmap` features imply `std`, so `--features async` and
 `--features mmap` are sufficient from the default configuration.

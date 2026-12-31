@@ -30,7 +30,9 @@ succeeded.
 
 Both reader configurations expose separate serialized metadata
 (`max_metadata_size`) and decoded allocation (`max_decoded_metadata_size`)
-limits. The stream reader also has a configurable tensor-count policy. The
+limits. The stream reader also has a configurable tensor-count policy, and its
+defaults are lower than the limits above: 16 MiB of serialized metadata and
+100,000 tensors. The
 seekable file reader can enforce a nonzero `GGUFReaderConfig::max_file_size`;
 its default file-size policy is unlimited.
 

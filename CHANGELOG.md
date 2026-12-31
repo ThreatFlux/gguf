@@ -6,6 +6,69 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.13] - 2026-12-28
+
+### Changed
+
+- Raised the minimum `tokio` version (`async` feature) to 1.55.1.
+
+## [0.3.12] - 2026-12-26
+
+### Changed
+
+- Raised the minimum versions of `serde` (1.0.230), `thiserror` (2.0.24) and
+  `tokio` (1.55.0, `async` feature), and updated `walkdir` to 3.1.1 in
+  `gguf-cli`.
+
+## [0.3.11] - 2026-12-10
+
+### Changed
+
+- Replaced yanked Serde releases in the workspace lockfile.
+
+## [0.3.10] - 2026-12-07
+
+### Changed
+
+- Raised the minimum `hashbrown` version to 0.17.2 and updated the `gguf-cli`
+  dependencies.
+
+## [0.3.9] - 2026-11-14
+
+This release changed only the release workflow and workspace lockfile.
+
+## [0.3.8] - 2026-11-13
+
+This release changed only the release workflow and workspace lockfile.
+
+## [0.3.7] - 2026-11-13
+
+This release changed only workflows, the development toolchain, and source
+formatting.
+
+## [0.3.6] - 2026-11-12
+
+This release changed only test fixtures and CI.
+
+## [0.3.5] - 2026-11-12
+
+### Changed
+
+- Raised the minimum `memmap2` version (`mmap` feature) to 0.9.12 and updated
+  `toml` in `gguf-cli`.
+
+## [0.3.4] - 2026-11-04
+
+This release changed only the release workflows and test fixture lockfile.
+
+## [0.3.3] - 2026-10-31
+
+### Changed
+
+- Raised the minimum `tokio` version (`async` feature) to 1.54.1.
+- `gguf-cli` writes YAML with the maintained `yaml_serde` crate instead of the
+  deprecated `serde_yaml` (RUSTSEC-2024-0449).
+
 ## [0.3.2] - 2026-10-06
 
 This release changes no library or CLI source code, public API, or GGUF
@@ -208,7 +271,18 @@ before the changes collected in this changelog. The repository did not contain
 curated historical release notes, so no earlier change details are inferred
 here.
 
-[Unreleased]: https://github.com/ThreatFlux/gguf/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/ThreatFlux/gguf/compare/v0.3.13...HEAD
+[0.3.13]: https://github.com/ThreatFlux/gguf/compare/v0.3.12...v0.3.13
+[0.3.12]: https://github.com/ThreatFlux/gguf/compare/v0.3.11...v0.3.12
+[0.3.11]: https://github.com/ThreatFlux/gguf/compare/v0.3.10...v0.3.11
+[0.3.10]: https://github.com/ThreatFlux/gguf/compare/v0.3.9...v0.3.10
+[0.3.9]: https://github.com/ThreatFlux/gguf/compare/v0.3.8...v0.3.9
+[0.3.8]: https://github.com/ThreatFlux/gguf/compare/v0.3.7...v0.3.8
+[0.3.7]: https://github.com/ThreatFlux/gguf/compare/v0.3.6...v0.3.7
+[0.3.6]: https://github.com/ThreatFlux/gguf/compare/v0.3.5...v0.3.6
+[0.3.5]: https://github.com/ThreatFlux/gguf/compare/v0.3.4...v0.3.5
+[0.3.4]: https://github.com/ThreatFlux/gguf/compare/v0.3.3...v0.3.4
+[0.3.3]: https://github.com/ThreatFlux/gguf/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/ThreatFlux/gguf/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/ThreatFlux/gguf/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/ThreatFlux/gguf/compare/v0.2.5...v0.3.0

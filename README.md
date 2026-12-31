@@ -13,6 +13,20 @@ and memory mapping.
 
 The crate does not execute models, quantize tensors, or provide inference.
 
+## Table of contents
+
+- [Support at a glance](#support-at-a-glance)
+- [Install](#install)
+- [Read a file](#read-a-file)
+- [Create a file](#create-a-file)
+- [Features](#features)
+- [CLI](#cli)
+- [Performance and safety](#performance-and-safety)
+- [Documentation](#documentation)
+- [Development](#development)
+- [Security](#security)
+- [License](#license)
+
 ## Support at a glance
 
 | Capability | Status |
@@ -197,6 +211,7 @@ boundaries.
 - [Examples](docs/examples.md)
 - [Testing guide](TESTING_GUIDE.md)
 - [Contributing](CONTRIBUTING.md)
+- [Release process](docs/RELEASING.md)
 
 API documentation is published on [docs.rs](https://docs.rs/gguf-rs-lib).
 
