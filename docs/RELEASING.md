@@ -128,9 +128,16 @@ gh workflow run auto-release.yml --ref main --field version_bump=patch
 
 ## Create the release
 
+Set the unprefixed version first. Every command in this section uses it, on
+both the automatic and the manual path:
+
+```bash
+VERSION=x.y.z
+```
+
 After the release-preparation pull request merges and the automatic release
-workflow finishes, check for the tag with `git ls-remote --tags origin
-refs/tags/v<version>`. If the tag exists, follow
+workflow finishes, check for the tag with
+`git ls-remote --tags origin "refs/tags/v$VERSION"`. If the tag exists, follow
 its release workflow. If the lookup succeeds with no matching tag, create one
 annotated or signed tag at the verified release commit. First confirm the
 version accounts for all changes since the previous tag and the release commit
@@ -138,7 +145,6 @@ passed CI and Security. Set `RELEASE_SHA` to its full SHA even if `main` has
 advanced since the release checks passed:
 
 ```bash
-VERSION=x.y.z
 git switch main
 git pull --ff-only
 git tag -s "v$VERSION" -m "Release v$VERSION" "$RELEASE_SHA"
@@ -185,9 +191,11 @@ Rehearse the whole pipeline on any ref with `dry_run`. A dry run builds every
 target, generates the SBOMs, and runs `cargo publish --dry-run`, but it never
 enters the `crates-io` environment, publishes, or changes a tag or release. It
 warns instead of failing when the requested version differs from the
-manifests:
+manifests. Set the version in the same shell, because a rehearsal can run on its
+own:
 
 ```bash
+VERSION=x.y.z
 gh workflow run release.yml --ref main --field version="$VERSION" --field dry_run=true
 ```
 
