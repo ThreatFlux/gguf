@@ -6,6 +6,11 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Raised the minimum `thiserror` version (`std` feature) to 2.0.28, and updated
+  `serde_json` to 1.0.158 in `gguf-cli`.
+
 ## [0.3.13] - 2026-12-28
 
 ### Changed
