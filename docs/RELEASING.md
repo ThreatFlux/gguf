@@ -8,7 +8,8 @@ package named `gguf` is not owned by this project.
 
 - `Cargo.toml` is the source of truth for the library version.
 - `gguf-cli/Cargo.toml` must carry the same version for workspace consistency.
-- Primary release verification uses Rust 1.101.0, and CI separately enforces the
+- Primary release verification uses the Rust version pinned in
+  `rust-toolchain.toml` and `release.yml`, and CI separately enforces the
   declared Rust 1.87 minimum.
 - Release tags are annotated or signed and use exactly `v<package-version>`.
 - Only `gguf-rs-lib` is published to crates.io. `gguf-cli` stays
@@ -127,9 +128,16 @@ gh workflow run auto-release.yml --ref main --field version_bump=patch
 
 ## Create the release
 
+Set the unprefixed version first. Every command in this section uses it, on
+both the automatic and the manual path:
+
+```bash
+VERSION=x.y.z
+```
+
 After the release-preparation pull request merges and the automatic release
-workflow finishes, check for the tag with `git ls-remote --tags origin
-refs/tags/v0.3.2`, substituting the intended version. If the tag exists, follow
+workflow finishes, check for the tag with
+`git ls-remote --tags origin "refs/tags/v$VERSION"`. If the tag exists, follow
 its release workflow. If the lookup succeeds with no matching tag, create one
 annotated or signed tag at the verified release commit. First confirm the
 version accounts for all changes since the previous tag and the release commit
@@ -139,8 +147,8 @@ advanced since the release checks passed:
 ```bash
 git switch main
 git pull --ff-only
-git tag -s v0.3.2 -m "Release v0.3.2" "$RELEASE_SHA"
-git push origin v0.3.2
+git tag -s "v$VERSION" -m "Release v$VERSION" "$RELEASE_SHA"
+git push origin "v$VERSION"
 ```
 
 If signed tags are not part of the project's established key-management
@@ -173,7 +181,7 @@ unpublished. Only then dispatch the workflow at the tag with the unprefixed
 version input:
 
 ```bash
-gh workflow run release.yml --ref v0.3.2 --field version=0.3.2
+gh workflow run release.yml --ref "v$VERSION" --field version="$VERSION"
 ```
 
 A dispatch on a branch performs verification only. Publish and GitHub-release
@@ -183,26 +191,26 @@ Rehearse the whole pipeline on any ref with `dry_run`. A dry run builds every
 target, generates the SBOMs, and runs `cargo publish --dry-run`, but it never
 enters the `crates-io` environment, publishes, or changes a tag or release. It
 warns instead of failing when the requested version differs from the
-manifests:
+manifests. Set the version in the same shell, because a rehearsal can run on its
+own:
 
 ```bash
-gh workflow run release.yml --ref main --field version=0.3.2 --field dry_run=true
+VERSION=x.y.z
+gh workflow run release.yml --ref main --field version="$VERSION" --field dry_run=true
 ```
 
 ## Version history notes
 
-`0.3.2` is the latest `gguf-rs-lib` release on crates.io and GitHub, and both
-workspace manifests are at `0.3.2`, so the next automatic release is `0.3.3` or
-later. `0.3.1` was the first release cut by the `threatflux-automation` App,
-published through crates.io trusted publishing, and shipped with prebuilt
-`gguf-cli` archives and SBOMs. Its Windows `.sha256` file ends in CRLF, so
-`0.3.2` reissued the same library and CLI source with checksum files that all
-end in LF and pass `sha256sum -c`. The repository also contains an annotated public `v0.2.6` tag from the
-retired auto-version workflow; a GitHub release record was later attached to it,
-but no `0.2.6` crate exists. That version is burned: do not move, delete, or
-reuse the tag, and do not publish a crate under it. `0.3.0` was a minor-version
-increase because correcting public `#[repr(u32)]` tensor-type discriminants is a
-breaking change.
+The repository contains an annotated public `v0.2.6` tag from the retired
+auto-version workflow; a GitHub release record was later attached to it, but no
+`0.2.6` crate exists. That version is burned: do not move, delete, or reuse the
+tag, and do not publish a crate under it. `0.3.0` was a minor-version increase
+because correcting public `#[repr(u32)]` tensor-type discriminants is a breaking
+change.
+
+`0.3.1` was the first release with prebuilt `gguf-cli` archives and SBOMs. Its
+Windows `.sha256` file ends in CRLF and fails `sha256sum -c`; later releases use
+LF.
 
 ## After publication
 
@@ -246,14 +254,15 @@ same script and edit the release in place; the tag, assets, and crate are not
 touched:
 
 ```bash
-VERSION=0.3.1
+VERSION=x.y.z
+PREVIOUS=x.y.z
 gh api --method POST repos/ThreatFlux/gguf/releases/generate-notes \
-  -f tag_name="v${VERSION}" -f previous_tag_name=v0.3.0 --jq .body > generated.md
+  -f tag_name="v${VERSION}" -f previous_tag_name="v${PREVIOUS}" --jq .body > generated.md
 python3 scripts/release_notes.py --version "$VERSION" --generated generated.md > notes.md
 gh release edit "v${VERSION}" --repo ThreatFlux/gguf --title "GGUF v${VERSION}" --notes-file notes.md
 ```
 
-Use the release's actual previous tag for `previous_tag_name`.
+Set `PREVIOUS` to the version of the release's actual previous tag.
 
 ### The published crate is defective
 

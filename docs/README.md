@@ -20,6 +20,8 @@ For individual items and signatures, use the
 - [Testing guide](../TESTING_GUIDE.md) — local verification and coverage.
 - [Contributing guide](../CONTRIBUTING.md) — contributor workflow and pull
   request expectations.
+- [Releasing](RELEASING.md): maintainer runbook for crates.io and GitHub
+  releases.
 
 ## Choosing an API
 
@@ -27,7 +29,7 @@ For individual items and signatures, use the
 | --- | --- |
 | Read metadata and tensor descriptors from a seekable source | `GGUFFileReader` |
 | Read from a non-seekable `Read` stream | `GGUFStreamReader` |
-| Create a GGUF file from unquantized raw data | `GGUFBuilder` |
+| Create a GGUF file from raw or already quantized tensor data | `GGUFBuilder` |
 | Control low-level writing order | `GGUFFileWriter` or `GGUFStreamWriter` |
 | Use data structures without `std` | Disable defaults and enable `alloc` |
 | Validate a magic/version prefix asynchronously | `AsyncGGUFFile` (preview) |

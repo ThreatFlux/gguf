@@ -29,7 +29,7 @@ anyhow = "1.0.105"
 
 # Serialization for output formats
 serde = { version = "1.0.230", features = ["derive"] }
-serde_json = { version = "1.0.157", features = ["preserve_order"] }
+serde_json = { version = "1.0.158", features = ["preserve_order"] }
 serde_yaml = { package = "yaml_serde", version = "0.10.7" }
 toml = "1.2.3"
 
