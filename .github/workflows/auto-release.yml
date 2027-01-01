@@ -10,9 +10,9 @@ concurrency:
 
 on:
   # workflow_run is needed to release only after CI and Security pass on main.
-  # The release job below ignores every run that is not a successful push to
-  # this repository's main, and the reusable workflow checks out and gates on
-  # that exact commit, so no pull request code is ever executed here.
+  # The jobs below ignore every run that is not a push to this repository's
+  # main. The reusable workflow checks out that exact commit and releases only
+  # if both workflows succeeded, so no pull request code is ever executed here.
   workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: [CI, Security]
     types: [completed]
@@ -44,8 +44,7 @@ jobs:
     name: Check release write prerequisites
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'push' &&
+      (github.event.workflow_run.event == 'push' &&
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
@@ -82,7 +81,7 @@ jobs:
       actions: write # Dispatches release.yml only when the GitHub App token is unavailable.
       contents: write # Release commit, annotated tag and GitHub Release.
       pull-requests: write # Required by the reusable workflow's release job.
-    uses: ThreatFlux/github_actions/.github/workflows/reusable-auto-release.yml@d4d335dabff8c5ca0462792affc779eae4650f36  # v0.9.0
+    uses: ThreatFlux/github_actions/.github/workflows/reusable-auto-release.yml@68e807e963b9ad8d5b026173f4960621b01c15d2  # v0.9.1
     with:
       bump: ${{ github.event.inputs.version_bump || 'auto' }}
       # Only a manual dispatch can request a dry run; workflow_run always releases.

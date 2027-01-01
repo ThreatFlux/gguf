@@ -59,7 +59,8 @@ on personnel or ownership changes.
 
 ## Automatic releases
 
-`auto-release.yml` runs after `CI` and `Security` succeed for a push to `main`.
+`auto-release.yml` runs after `CI` and `Security` complete for a push to `main`
+and releases only if both succeeded.
 It calls the ThreatFlux reusable auto-release workflow, which reads the
 Conventional Commit subjects since the last tag: `feat:` and `fix:` (or a
 breaking change) cut a release, while `ci:`, `build:`, `chore:`, `docs:` and
@@ -68,9 +69,11 @@ version-bump pull request from `automation/release`. The pull request must pass
 the usual checks and owner review before it can merge. After `CI` and `Security`
 pass on the exact merge commit on `main`, the App creates the annotated
 `v<version>` tag and GitHub release. The automatic workflow verifies that the
-merge preserves the proposal tree and its tested base. If a later commit reaches
-`main` first, automatic tagging stops. Use the manual path below to tag the
-verified release commit if it passed the required checks. The tag push starts
+merge preserves the proposal tree and its tested base. It tags that commit also
+if a later commit has reached `main` by then. If `CI` or `Security` fails on the
+merge commit, the run names the version and fails, or only warns if both also
+started for a newer commit. No later commit is tagged with that version. Rerun
+the failed check if the failure was temporary. The tag push starts
 `release.yml`.
 The reusable workflow's notes list only `feat:`, `fix:` and breaking commits.
 `release.yml` replaces them with the changelog-based notes described above.
