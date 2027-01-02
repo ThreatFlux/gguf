@@ -81,12 +81,16 @@ jobs:
       actions: write # Dispatches release.yml only when the GitHub App token is unavailable.
       contents: write # Release commit, annotated tag and GitHub Release.
       pull-requests: write # Required by the reusable workflow's release job.
-    uses: ThreatFlux/github_actions/.github/workflows/reusable-auto-release.yml@68e807e963b9ad8d5b026173f4960621b01c15d2  # v0.9.1
+    uses: ThreatFlux/github_actions/.github/workflows/reusable-auto-release.yml@354d17193cd5c03f77f194aa0e4b059f0031f4c8  # v0.10.0
     with:
       bump: ${{ github.event.inputs.version_bump || 'auto' }}
       # Only a manual dispatch can request a dry run; workflow_run always releases.
       dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
       create-pr: true
+      changelog-file: CHANGELOG.md
+      release-pictures: |
+        gguf-cli --version
+      release-pictures-build: --package gguf-cli
       required-workflows: ci.yml,security.yml
       # The threatflux-automation App pushes the tag, which starts release.yml
       # through its `push: tags` trigger; the reusable workflow then skips this
