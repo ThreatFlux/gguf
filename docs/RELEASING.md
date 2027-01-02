@@ -88,7 +88,11 @@ gh workflow run auto-release.yml --ref main --field dry_run=true
 ```
 
 Add user-visible changes to the `## [Unreleased]` section of `CHANGELOG.md` in
-the pull request that makes them. To release changes that carry only `ci:`,
+the pull request that makes them. The version-bump pull request moves them into
+a dated `## [<version>]` section, or lists the commits there when the section is
+empty. It also shows `gguf-cli --version` before and after the bump.
+
+To release changes that carry only `ci:`,
 `build:`, `chore:`, `docs:` or `test:` subjects, such as dependency updates,
 request a patch release proposal explicitly:
 
